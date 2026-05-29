@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zapallitos Rellenos · Recetas de Familia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde: #3d6b3f;
+      --verde-claro: #6a9e5f;
+      --crema: #fdf6ec;
+      --tierra: #c8854a;
+      --tierra-oscura: #a0622a;
+      --texto: #2c2c2c;
+      --gris: #888;
+      --borde: #ddd;
+      --error: #c0392b;
+      --exito: #27ae60;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: var(--crema);
+      color: var(--texto);
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, var(--verde) 0%, #2a4a2c 100%);
+      color: white;
+      text-align: center;
+      padding: 60px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-icon { font-size: 52px; margin-bottom: 16px; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 1rem;
+      font-weight: 300;
+      opacity: 0.85;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── PROGRESS ── */
+    .progress-wrap {
+      background: white;
+      border-bottom: 1px solid var(--borde);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .progress-bar-bg {
+      flex: 1;
+      height: 6px;
+      background: #e8e8e8;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--verde-claro), var(--tierra));
+      border-radius: 99px;
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+    .progress-label {
+      font-size: 0.78rem;
+      color: var(--gris);
+      white-space: nowrap;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── MAIN ── */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      background: white;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 28px;
+      border: 1px solid var(--borde);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+      animation: fadeUp 0.5s ease both;
+    }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--verde-claro);
+      margin-bottom: 20px;
+    }
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--verde);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--crema);
+    }
+
+    /* ── FIELDS ── */
+    .field { margin-bottom: 22px; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--texto);
+      margin-bottom: 8px;
+    }
+    .question-number {
+      display: inline-block;
+      background: var(--verde);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--borde);
+      border-radius: 10px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.95rem;
+      color: var(--texto);
+      background: #fafafa;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--verde-claro);
+      box-shadow: 0 0 0 3px rgba(106,158,95,0.15);
+      background: white;
+    }
+    input.error, textarea.error {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(192,57,43,0.1);
+    }
+    .error-msg {
+      color: var(--error);
+      font-size: 0.8rem;
+      margin-top: 5px;
+      display: none;
+    }
+    .error-msg.show { display: block; }
+
+    textarea { resize: vertical; min-height: 90px; }
+
+    /* ── RADIO / CHECKBOX ── */
+    .options-group { display: flex; flex-direction: column; gap: 10px; }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--borde);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .option-item:hover { border-color: var(--verde-claro); background: #f5faf4; }
+    .option-item input[type="radio"],
+    .option-item input[type="checkbox"] {
+      width: auto;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+      accent-color: var(--verde);
+      width: 16px;
+      height: 16px;
+    }
+    .option-item input[type="radio"]:focus,
+    .option-item input[type="checkbox"]:focus {
+      box-shadow: none;
+    }
+    .option-item.selected {
+      border-color: var(--verde);
+      background: #f0f7ef;
+    }
+    .option-label { font-size: 0.92rem; font-weight: 400; }
+
+    .otro-input {
+      margin-top: 8px;
+      display: none;
+    }
+    .otro-input.visible { display: block; }
+
+    /* ── SUBMIT ── */
+    .submit-wrap { text-align: center; padding-top: 10px; }
+    .btn-submit {
+      background: linear-gradient(135deg, var(--verde) 0%, var(--verde-claro) 100%);
+      color: white;
+      border: none;
+      padding: 16px 48px;
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 99px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 16px rgba(61,107,63,0.3);
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(61,107,63,0.35); }
+    .btn-submit:active { transform: translateY(0); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* ── SUCCESS ── */
+    #success-screen {
+      display: none;
+      text-align: center;
+      padding: 60px 24px;
+      animation: fadeUp 0.5s ease;
+    }
+    .success-icon { font-size: 64px; margin-bottom: 20px; }
+    #success-screen h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--verde);
+      margin-bottom: 12px;
+    }
+    #success-screen p { color: var(--gris); font-size: 1rem; line-height: 1.6; }
+
+    /* ── LOADING SPINNER ── */
+    .spinner {
+      display: inline-block;
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 500px) {
+      .section { padding: 22px 18px; }
+      .hero { padding: 44px 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-icon">🥒</div>
+  <h1>Zapallitos Rellenos</h1>
+  <p>Cuestionario sobre recetas de familia · Compartí tu historia y tradición culinaria</p>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+  <span class="progress-label" id="progressLabel">0 / 10</span>
+</div>
+
+<!-- FORM -->
+<div class="container">
+  <form id="cuestionario" novalidate>
+
+    <!-- DATOS PERSONALES -->
+    <div class="section" style="animation-delay:0.05s">
+      <div class="section-label">📋 Datos personales</div>
+
+      <div class="field">
+        <label for="nombre">Nombre completo <span style="color:var(--error)">*</span></label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre y apellido" required />
+        <div class="error-msg" id="err-nombre">Por favor ingresá tu nombre.</div>
+      </div>
+
+      <div class="field">
+        <label for="edad">Edad <span style="color:var(--error)">*</span></label>
+        <input type="number" id="edad" name="edad" placeholder="Ej: 34" min="1" max="120" required />
+        <div class="error-msg" id="err-edad">Por favor ingresá una edad válida.</div>
+      </div>
+
+      <div class="field">
+        <label for="relacion">Relación con la receta</label>
+        <input type="text" id="relacion" name="relacion" placeholder="Ej: Me la enseñó mi abuela, tradición familiar desde los años 60..." />
+      </div>
+    </div>
+
+    <!-- PREGUNTAS 1–4 -->
+    <div class="section" style="animation-delay:0.1s">
+      <div class="section-label">🍽️ Conocimiento de la receta</div>
+
+      <!-- P1 -->
+      <div class="field">
+        <label><span class="question-number">1</span> ¿Conocías esta receta anteriormente? <span style="color:var(--error)">*</span></label>
+        <div class="options-group" id="group-p1">
+          <label class="option-item" onclick="selectOption(this,'p1')">
+            <input type="radio" name="p1" value="Sí, la conocía" required /> <span class="option-label">Sí, la conocía</span>
+          </label>
+          <label class="option-item" onclick="selectOption(this,'p1')">
+            <input type="radio" name="p1" value="No, es la primera vez" /> <span class="option-label">No, es la primera vez</span>
+          </label>
+          <label class="option-item" onclick="selectOption(this,'p1')">
+            <input type="radio" name="p1" value="La había escuchado pero no la había probado" /> <span class="option-label">La había escuchado pero no la había probado</span>
+          </label>
+        </div>
+        <div class="error-msg" id="err-p1">Por favor seleccioná una opción.</div>
+      </div>
+
+      <!-- P2 -->
+      <div class="field">
+        <label><span class="question-number">2</span> ¿Cómo se llama esta receta en tu familia?</label>
+        <input type="text" id="p2" name="p2" placeholder="Ej: Zapallitos rellenos de la abuela, Zapallitos de verano..." />
+      </div>
+
+      <!-- P3 -->
+      <div class="field">
+        <label><span class="question-number">3</span> ¿Quién suele prepararla?</label>
+        <input type="text" id="p3" name="p3" placeholder="Ej: Mi mamá, mi abuela paterna, yo mismo/a..." />
+      </div>
+
+      <!-- P4 -->
+      <div class="field">
+        <label><span class="question-number">4</span> ¿En qué ocasiones suelen cocinarla? <span style="color:var(--gris);font-weight:400">(podés elegir varias)</span></label>
+        <div class="options-group">
+          <label class="option-item" onclick="toggleCheck(this)">
+            <input type="checkbox" name="p4" value="Reuniones familiares" /> <span class="option-label">Reuniones familiares</span>
+          </label>
+          <label class="option-item" onclick="toggleCheck(this)">
+            <input type="checkbox" name="p4" value="Fiestas" /> <span class="option-label">Fiestas</span>
+          </label>
+          <label class="option-item" onclick="toggleCheck(this)">
+            <input type="checkbox" name="p4" value="Fines de semana" /> <span class="option-label">Fines de semana</span>
+          </label>
+          <label class="option-item" onclick="toggleCheck(this)">
+            <input type="checkbox" name="p4" value="Celebraciones especiales" /> <span class="option-label">Celebraciones especiales</span>
+          </label>
+          <label class="option-item otro-trigger" onclick="toggleCheck(this, true)">
+            <input type="checkbox" name="p4" value="Otro" id="p4-otro-check" /> <span class="option-label">Otro</span>
+          </label>
+        </div>
+        <div class="otro-input" id="p4-otro-wrap">
+          <input type="text" id="p4-otro" placeholder="Especificá la ocasión..." />
+        </div>
+      </div>
+    </div>
+
+    <!-- PREGUNTAS 5–7 -->
+    <div class="section" style="animation-delay:0.15s">
+      <div class="section-label">🧄 Ingredientes y preparación</div>
+
+      <div class="field">
+        <label><span class="question-number">5</span> ¿Qué ingredientes considerás indispensables para esta receta?</label>
+        <textarea id="p5" name="p5" placeholder="Ej: Zapallitos frescos, carne picada, tomate, queso rallado..."></textarea>
+      </div>
+
+      <div class="field">
+        <label><span class="question-number">6</span> ¿Hay algún ingrediente que en tu familia se agregue o se quite? ¿Cuál?</label>
+        <textarea id="p6" name="p6" placeholder="Ej: En casa le agregamos aceitunas verdes, o usamos arroz en lugar de pan rallado..."></textarea>
+      </div>
+
+      <div class="field">
+        <label><span class="question-number">7</span> ¿Cómo es la preparación que realizan habitualmente? <span style="color:var(--gris);font-weight:400">(describí brevemente los pasos)</span></label>
+        <textarea id="p7" name="p7" style="min-height:120px" placeholder="Ej: Primero vaciamos los zapallitos, luego salteamos la carne con cebolla..."></textarea>
+      </div>
+    </div>
+
+    <!-- PREGUNTAS 8–10 -->
+    <div class="section" style="animation-delay:0.2s">
+      <div class="section-label">💚 Tradición y significado</div>
+
+      <div class="field">
+        <label><span class="question-number">8</span> ¿Existe algún "secreto" o consejo especial para que salga mejor?</label>
+        <textarea id="p8" name="p8" placeholder="Ej: El secreto está en no sobre-cocinar el zapallito, o usar queso sardo en lugar de mozzarella..."></textarea>
+      </div>
+
+      <div class="field">
+        <label><span class="question-number">9</span> ¿La receta pasó de generación en generación? <span style="color:var(--error)">*</span></label>
+        <div class="options-group" id="group-p9">
+          <label class="option-item" onclick="selectOption(this,'p9')">
+            <input type="radio" name="p9" value="Sí, es una receta familiar tradicional" required /> <span class="option-label">Sí, es una receta familiar tradicional</span>
+          </label>
+          <label class="option-item" onclick="selectOption(this,'p9')">
+            <input type="radio" name="p9" value="No, la aprendí por otro medio" /> <span class="option-label">No, la aprendí por otro medio</span>
+          </label>
+          <label class="option-item" onclick="selectOption(this,'p9')">
+            <input type="radio" name="p9" value="No estoy seguro/a" /> <span class="option-label">No estoy seguro/a</span>
+          </label>
+        </div>
+        <div class="error-msg" id="err-p9">Por favor seleccioná una opción.</div>
+      </div>
+
+      <div class="field">
+        <label><span class="question-number">10</span> ¿Qué significado tiene esta receta para vos o tu familia?</label>
+        <textarea id="p10" name="p10" style="min-height:110px" placeholder="Contanos lo que esta receta representa para vos, los recuerdos que evoca..."></textarea>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-wrap">
+      <button type="submit" class="btn-submit" id="btnSubmit">
+        Enviar respuestas 🥒
+      </button>
+    </div>
+
+  </form>
+
+  <!-- SUCCESS -->
+  <div id="success-screen">
+    <div class="success-icon">🎉</div>
+    <h2>¡Muchas gracias!</h2>
+    <p>Tu respuesta fue registrada exitosamente.<br>Tu historia culinaria ya es parte de nuestra colección de recetas familiares.</p>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby7O7D-YQ6LKXhIuwVMJuMJqd8NqsYh87H2oScZFr66x6u-S4IZJAEmTcw-OAFlx_hu/exec";
+
+  // ── Progress bar ──
+  const allFields = ['nombre','edad','p1','p2','p3','p5','p6','p7','p8','p9','p10'];
+  function updateProgress() {
+    let filled = 0;
+    allFields.forEach(id => {
+      if (id === 'p1' || id === 'p9') {
+        if (document.querySelector(`input[name="${id}"]:checked`)) filled++;
+      } else {
+        const el = document.getElementById(id);
+        if (el && el.value.trim()) filled++;
+      }
+    });
+    const pct = Math.round((filled / allFields.length) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = filled + ' / ' + allFields.length;
+  }
+  document.getElementById('cuestionario').addEventListener('input', updateProgress);
+  document.getElementById('cuestionario').addEventListener('change', updateProgress);
+
+  // ── Radio highlight ──
+  function selectOption(el, name) {
+    document.querySelectorAll(`#group-${name} .option-item`).forEach(i => i.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // ── Checkbox highlight + "Otro" ──
+  function toggleCheck(el, isOtro = false) {
+    const cb = el.querySelector('input[type="checkbox"]');
+    el.classList.toggle('selected', cb.checked);
+    if (isOtro) {
+      const wrap = document.getElementById('p4-otro-wrap');
+      wrap.classList.toggle('visible', cb.checked);
+    }
+  }
+
+  // ── Validation ──
+  function showError(id, msg) {
+    const el = document.getElementById(id);
+    if (el) { el.textContent = msg; el.classList.add('show'); }
+  }
+  function clearErrors() {
+    document.querySelectorAll('.error-msg').forEach(e => e.classList.remove('show'));
+    document.querySelectorAll('input.error, textarea.error').forEach(e => e.classList.remove('error'));
+  }
+  function validate() {
+    clearErrors();
+    let ok = true;
+    const nombre = document.getElementById('nombre').value.trim();
+    const edad = document.getElementById('edad').value.trim();
+    const p1 = document.querySelector('input[name="p1"]:checked');
+    const p9 = document.querySelector('input[name="p9"]:checked');
+
+    if (!nombre) { document.getElementById('nombre').classList.add('error'); showError('err-nombre','Por favor ingresá tu nombre.'); ok = false; }
+    if (!edad || isNaN(edad) || +edad < 1 || +edad > 120) { document.getElementById('edad').classList.add('error'); showError('err-edad','Por favor ingresá una edad válida.'); ok = false; }
+    if (!p1) { showError('err-p1','Por favor seleccioná una opción.'); ok = false; }
+    if (!p9) { showError('err-p9','Por favor seleccioná una opción.'); ok = false; }
+    return ok;
+  }
+
+  // ── Collect data ──
+  function collectData() {
+    const checks = [...document.querySelectorAll('input[name="p4"]:checked')].map(c => c.value);
+    const otroCheck = document.getElementById('p4-otro-check');
+    if (otroCheck.checked) {
+      const otroVal = document.getElementById('p4-otro').value.trim();
+      const idx = checks.indexOf('Otro');
+      if (otroVal && idx !== -1) checks[idx] = 'Otro: ' + otroVal;
+    }
+    return {
+      nombre:   document.getElementById('nombre').value.trim(),
+      edad:     document.getElementById('edad').value.trim(),
+      relacion: document.getElementById('relacion').value.trim(),
+      p1:       (document.querySelector('input[name="p1"]:checked') || {}).value || '',
+      p2:       document.getElementById('p2').value.trim(),
+      p3:       document.getElementById('p3').value.trim(),
+      p4:       checks.join(', '),
+      p5:       document.getElementById('p5').value.trim(),
+      p6:       document.getElementById('p6').value.trim(),
+      p7:       document.getElementById('p7').value.trim(),
+      p8:       document.getElementById('p8').value.trim(),
+      p9:       (document.querySelector('input[name="p9"]:checked') || {}).value || '',
+      p10:      document.getElementById('p10').value.trim(),
+    };
+  }
+
+  // ── Submit ──
+  document.getElementById('cuestionario').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    if (!validate()) {
+      document.querySelector('.error-msg.show')?.scrollIntoView({ behavior:'smooth', block:'center' });
+      return;
+    }
+    const btn = document.getElementById('btnSubmit');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>Enviando...';
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(collectData())
+      });
+      document.getElementById('cuestionario').style.display = 'none';
+      document.querySelector('.progress-wrap').style.display = 'none';
+      document.getElementById('success-screen').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerHTML = 'Enviar respuestas 🥒';
+      alert('Hubo un problema al enviar. Por favor intentá de nuevo.');
+    }
+  });
+</script>
+</body>
+</html>
